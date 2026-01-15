@@ -1,23 +1,42 @@
-import logo from './logo.svg';
+import React,{useState,useEffect} from 'react';
+import FetchData from './Client/FetchData';
+import  ClimbingBoxLoader  from "react-spinners/ClimbingBoxLoader";
 import './App.css';
 
 function App() {
+
+
+  const [loading, setLoading] = useState(true);
+
+
+   useEffect(()=>{
+  setLoading(true);
+  setTimeout(()=>{
+  setLoading(false);
+  },4000);
+  },[]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      
+{ loading ? (
+<ClimbingBoxLoader
+     
+        loading={loading}
+        
+        aria-label="Loading Spinner"
+        data-testid="loader"
+      />
+
+):(
+
+  <div>
+   <FetchData/>
+  </div>
+)}
+
+
+      
     </div>
   );
 }

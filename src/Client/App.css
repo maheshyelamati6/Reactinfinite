@@ -1,0 +1,21 @@
+ClimbingBoxLoader{
+  display: block;
+  margin: auto;
+  width: 50%;
+}
+
+
+.tablesection{
+    padding: 20px;
+    height: 900px;
+    width: 900px;
+    align-items: center;
+}
+
+
+.tablesection table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  padding: 10px;
+  text-align: center;
+}
