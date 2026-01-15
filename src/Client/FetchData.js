@@ -5,8 +5,6 @@ import './App.css';
 const FetchData = () => {
 
 
-    const apiKey=process.env.REACT_APP_API_URL;
-
     const[data,setData]=useState([]);
     const[searchitem,setSearchitem]=useState('');
     const[page,Setpage]=useState(1);
@@ -71,8 +69,7 @@ useEffect(()=>{
  
 
     <h1> Get Data From Website</h1>
-    <h4> Websites URL: {apiKey} </h4>
-
+    <h4> Website URL:{process.env.REACT_APP_API_URL} </h4>
      <h1> Get Data From Server</h1> 
 
 <input type="text" placeholder='Search...' value={searchitem} onChange={(e)=>setSearchitem(e.target.value)} />
